@@ -1,0 +1,109 @@
+# CIAC Content Classifier - MVP inicial
+
+## Resumen
+Este PR crea una primera versión de la app **CIAC Content Classifier** para apoyar la migración de contenidos del aula antigua CIAC hacia la nueva estructura del Aula CIAC.
+
+La app permite:
+- ingresar un título, descripción o texto corto de un recurso,
+- clasificar el contenido por:
+  - área,
+  - asignatura destino,
+  - bloque sugerido,
+- mostrar una explicación breve de la clasificación,
+- indicar un nivel de confianza aproximado,
+- marcar casos ambiguos como **Revisión manual**.
+
+## Objetivo funcional
+Facilitar la reasignación de contenidos del aula antigua a la nueva estructura del Aula CIAC, usando reglas editables y transparentes.
+
+## Cambios incluidos
+- creación de app web con Next.js + TypeScript,
+- endpoint para clasificación,
+- motor de clasificación basado en reglas,
+- reglas editables por archivo,
+- interfaz simple para pegar texto y clasificar,
+- ejemplos precargados,
+- README con instrucciones de instalación y uso,
+- workflow de GitHub Actions para validación automática.
+
+## Estructura objetivo de clasificación
+La app sugiere:
+1. Área:
+   - Matemática
+   - Física
+   - Programación
+   - Química
+   - Área Psicoeducativa
+
+2. Asignatura o destino:
+   - MAT060
+   - MAT070
+   - MAT071
+   - MAT021
+   - MAT022
+   - MAT023
+   - MAT024
+   - MATE-10
+   - MATE-11
+   - MATE-20
+   - FIS100
+   - FIS110 / FIS111
+   - FIS120
+   - FIS130
+   - INF129 / IWI131
+   - INF130
+   - QUI010
+   - subáreas psicoeducativas
+
+3. Bloque sugerido:
+   - Contenidos de la Asignatura
+   - Guías y Pautas
+   - Videos con Resolución de Problemas
+   - Autoevaluación: Practica lo Aprendido
+   - Intensivos Online Grabados
+
+## Criterios de clasificación
+La versión actual usa coincidencia por palabras clave normalizadas.
+Esto permite:
+- transparencia,
+- edición rápida,
+- validación académica simple,
+- ajustes manuales sin cambiar arquitectura.
+
+## Limitaciones actuales
+- clasificación basada en reglas, no semántica,
+- no procesa HTML completos todavía,
+- no exporta CSV aún,
+- no soporta corrección manual persistente todavía.
+
+## Próximos pasos sugeridos
+- carga masiva de bloques o archivos,
+- exportación CSV,
+- interfaz para corrección manual,
+- visualización de coincidencias activadas,
+- tests unitarios ampliados,
+- soporte para HTML del aula antigua,
+- clasificación semántica como versión 2.
+
+## Cómo probar
+1. ejecutar `npm install`
+2. ejecutar `npm run dev`
+3. abrir la app en local
+4. probar ejemplos como:
+   - "Funciones exponenciales"
+   - "Ley de Coulomb"
+   - "Matrices y espacios vectoriales"
+   - "Ansiedad ante evaluaciones"
+
+## Validación esperada
+- `Funciones exponenciales` → Matemática / MAT070
+- `Ley de Coulomb` → Física / FIS120
+- `Matrices y determinantes` → Matemática / MATE-20 o MAT023 según reglas
+- `Gestión del tiempo y procrastinación` → Área Psicoeducativa / Gestión del Tiempo
+
+## Checklist
+- [ ] la app compila
+- [ ] el workflow pasa
+- [ ] las reglas iniciales cubren casos base
+- [ ] el README está actualizado
+- [ ] la UI muestra explicación y confianza
